@@ -18,7 +18,7 @@ REGION="${GOOGLE_CLOUD_LOCATION:-asia-south1}"
 adk deploy cloud_run \
   --project "$GOOGLE_CLOUD_PROJECT" --region "$REGION" \
   --service_name "$SERVICE" --with_ui "$@" \
-  --env GOOGLE_GENAI_USE_ENTERPRISE=0 \
+  --env GOOGLE_GENAI_USE_ENTERPRISE=1 --env GOOGLE_CLOUD_PROJECT="$GOOGLE_CLOUD_PROJECT" --env GOOGLE_CLOUD_LOCATION=global \
   "$AGENT_DIR" \
   -- --allow-unauthenticated --min-instances=0 --max-instances=2 --memory=512Mi \
      --set-secrets=GOOGLE_API_KEY=GOOGLE_API_KEY:latest
